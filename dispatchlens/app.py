@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 from dispatchlens.contracts import load_contracts
 from dispatchlens.generator import FAULTS, break_record, make_record
 from dispatchlens.store import Store
+from dispatchlens.workbench import router as workbench
 
 log = logging.getLogger("dispatchlens")
 DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://lens:lens@localhost:5432/lens")
@@ -83,6 +84,9 @@ def known(source: str) -> str:
     if source not in CONTRACTS:
         raise HTTPException(404, "unknown source")
     return source
+
+
+app.include_router(workbench)
 
 
 @app.get("/health")

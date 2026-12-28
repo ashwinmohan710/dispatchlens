@@ -4,6 +4,20 @@ A data contract monitor for air cargo event streams. Booking, warehouse scan and
 events are checked as they arrive. Records that break their contract are quarantined before they
 reach downstream reports.
 
+![Contract workbench showing a breaking schema change](docs/workbench.png)
+
+## Contract workbench
+
+Edit a schema on the left and paste events on the right. Failing lines are marked as you type, and
+the edited schema is compared with the published one. The same comparison runs on pull requests that
+touch `contracts/`, and fails them on a breaking change:
+
+```bash
+python -m dispatchlens.compat old.schema.json new.schema.json
+```
+
+## Monitor
+
 ![Monitor view while the booking feed is drifting](docs/dashboard.png)
 
 ## What it checks

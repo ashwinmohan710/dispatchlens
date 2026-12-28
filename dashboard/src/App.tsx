@@ -4,10 +4,11 @@ import Pipeline from "./Pipeline";
 import Quarantine from "./Quarantine";
 import Reports from "./Reports";
 import Trend from "./Trend";
+import Workbench from "./Workbench";
 import { usePoll } from "./usePoll";
 
 export default function App() {
-  const [tab, setTab] = useState(location.hash === "#reports" ? "reports" : "monitor");
+  const [tab, setTab] = useState(location.hash.slice(1) || "workbench");
   const { data, error } = usePoll<Overview>("/api/overview");
   const sources = data?.sources ?? [];
   const total = sources.reduce((n, s) => n + s.records, 0);
@@ -18,13 +19,14 @@ export default function App() {
     <>
       <nav>
         <strong><i />DispatchLens</strong>
-        {["monitor", "reports"].map((t) => (
+        {["workbench", "monitor", "reports"].map((t) => (
           <button key={t} className={tab === t ? "on" : ""} onClick={() => { setTab(t); location.hash = t; }}>
-            {t === "monitor" ? "Monitor" : "Reports"}
+            {t[0].toUpperCase() + t.slice(1)}
           </button>
         ))}
         <span>Air cargo data contracts</span>
       </nav>
+      {tab === "workbench" ? <Workbench /> : <>
       <header className={`hero ${broken ? "alert" : ""}`}>
         <div>
           <h1>{error ? "API unreachable" : broken ? `${broken} feed${broken > 1 ? "s" : ""} breaking contract` : "All feeds meeting contract"}</h1>
@@ -37,7 +39,7 @@ export default function App() {
         </dl>
       </header>
       <main>
-        {tab === "monitor" ? (
+        {tab !== "reports" ? (
           <>
             <Pipeline sources={sources} />
             <Trend points={data?.trend ?? []} sources={sources} />
@@ -47,6 +49,7 @@ export default function App() {
           <Reports issues={data?.issues ?? []} />
         )}
       </main>
+      </>}
     </>
   );
 }

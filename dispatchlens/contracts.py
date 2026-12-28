@@ -46,7 +46,7 @@ class Contract:
                 missing = error.message.split("'")[1]
                 issues.append(Issue("missing_field", missing, "required field is absent"))
             elif error.validator == "additionalProperties":
-                for name in sorted(set(record) - set(self.schema["properties"])):
+                for name in sorted(set(record) - set(self.schema.get("properties", {}))):
                     issues.append(Issue("schema_drift", name, "field is not in the contract"))
             elif error.validator == "type":
                 actual = type(error.instance).__name__
@@ -60,6 +60,8 @@ class Contract:
                 MODELS[self.name].model_validate(record)
             except ValidationError as exc:
                 for error in exc.errors():
+                    if error["type"] == "missing":
+                        continue  # presence is the schema's job
                     field = ".".join(str(p) for p in error["loc"]) or "record"
                     detail = error["msg"].removeprefix("Value error, ")
                     issues.append(Issue("invalid_value", field, detail))

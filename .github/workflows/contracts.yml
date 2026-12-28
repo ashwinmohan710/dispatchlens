@@ -1,0 +1,29 @@
+name: Contract compatibility
+
+on:
+  pull_request:
+    paths: ["contracts/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fail on breaking contract changes
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          status=0
+          for file in $(git ls-tree -r --name-only "$BASE" contracts); do
+            echo "== $file"
+            git show "$BASE:$file" > /tmp/old.json
+            if [ ! -f "$file" ]; then echo "BREAKING  contract was deleted"; status=1; continue; fi
+            python -m dispatchlens.compat /tmp/old.json "$file" || status=1
+          done
+          exit $status
