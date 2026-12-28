@@ -1,0 +1,11 @@
+Records Checked = SUM ( QualityBySource[records] )
+
+Records Passed = SUM ( QualityBySource[passed] )
+
+Pass Rate = DIVIDE ( [Records Passed], [Records Checked] )
+
+Failed Records = [Records Checked] - [Records Passed]
+
+Issue Count = SUM ( IssueSummary[occurrences] )
+
+Drift Issues = CALCULATE ( [Issue Count], IssueSummary[kind] = "schema_drift" )
