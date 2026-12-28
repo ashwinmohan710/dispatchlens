@@ -1,0 +1,5 @@
+fastapi>=0.110
+jsonschema[format-nongpl]>=4.21
+psycopg[binary,pool]>=3.2
+pydantic>=2.6
+uvicorn[standard]>=0.29

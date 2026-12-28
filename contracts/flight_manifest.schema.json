@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flight manifest",
+  "x-freshness-seconds": 45,
+  "x-downstream": ["Load planning", "Customs filing"],
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "event_time", "flight", "origin", "destination", "awb_count", "payload_kg", "capacity_kg"],
+  "properties": {
+    "event_id": { "type": "string" },
+    "event_time": { "type": "string", "format": "date-time" },
+    "flight": { "type": "string", "pattern": "^[A-Z]{2}[0-9]{3,4}$" },
+    "origin": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "destination": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "awb_count": { "type": "integer", "minimum": 0 },
+    "payload_kg": { "type": "number", "minimum": 0 },
+    "capacity_kg": { "type": "number", "exclusiveMinimum": 0 }
+  }
+}

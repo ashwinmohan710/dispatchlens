@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Warehouse scan",
+  "x-freshness-seconds": 15,
+  "x-downstream": ["Shipment tracking", "Dwell time report"],
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "event_time", "awb", "station", "milestone", "pieces"],
+  "properties": {
+    "event_id": { "type": "string" },
+    "event_time": { "type": "string", "format": "date-time" },
+    "awb": { "type": "string", "pattern": "^[0-9]{3}-[0-9]{8}$" },
+    "station": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "milestone": { "type": "string", "enum": ["received", "screened", "built_up", "loaded"] },
+    "pieces": { "type": "integer", "minimum": 1 }
+  }
+}

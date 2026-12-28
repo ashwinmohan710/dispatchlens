@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cargo booking",
+  "x-freshness-seconds": 30,
+  "x-downstream": ["Capacity planning", "Revenue report"],
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "event_time", "awb", "origin", "destination", "pieces", "weight_kg"],
+  "properties": {
+    "event_id": { "type": "string" },
+    "event_time": { "type": "string", "format": "date-time" },
+    "awb": { "type": "string", "pattern": "^[0-9]{3}-[0-9]{8}$" },
+    "origin": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "destination": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "pieces": { "type": "integer", "minimum": 1 },
+    "weight_kg": { "type": "number", "exclusiveMinimum": 0 }
+  }
+}
